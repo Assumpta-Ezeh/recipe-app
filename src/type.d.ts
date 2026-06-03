@@ -2,15 +2,24 @@ interface Product {
     id: string;
     name: string;
     ingredients: string[];
-    instruction: string[];
+    instructions: string[];
     prepTimeMinutes: number;
     cookTimeMinutes: number;
-    difficulty: 'Easy' | 'Hard';
+    servings: number;
+    difficulty: string;
     cuisine: string;
-    tags: string[];
-    userId: string;
+    caloriesPerServing: string;
+    tags: string;
     image: string;
     rating: number;
     reviewCount: number;
     mealType: string[];
+    } 
+
+interface FilterItemsProps {
+  name?: string;
+  category?: string;
+  sort?: string;
+  minPrice?: number;
+  maxPrice?: number;
 }

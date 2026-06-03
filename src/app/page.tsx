@@ -1,27 +1,26 @@
 import { Hero } from "@/components/home/hero";
+import { Filter } from "@/components/home/filter";
 import { Product } from "@/components/product";
-import { Badge } from "@/components/ui/badge";
+import { Products } from "@/components/home/products";
+import { LoginForm } from "@/components/login-form";
+import Link from "next/link";
 
-export default async function Home () {
-  const res = await fetch("https://dummyjson.com/recipes?limit=20");
+interface HomeProps {
+  searchParams: Promise<
+  {
+    category?: string
+  }>
+}
+export default async function Home ({searchParams}: HomeProps) {
+  const {category} = await searchParams
+  const res = await fetch("https://dummyjson.com/products?limit=30");
   const data = await res.json()
-  const recipes = (data?.recipes || []) as unknown as Product[];
-  const pills = ['food', 'meal', 'cusine', 'fries'];
+  const products = (data?.products || []) as unknown as Product[];
+
   return (
-    <div className="flex flex-col gap-4">
-      <Hero />
-      <section className="flex flex-col gap-6 px-4 py-6 md:px-6">
-        <div className="flex gap-4">
-          {pills.map(p=>(
-            <Badge>{p}</Badge>
-          ))}
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {recipes?.map((p, i)=>
-          <Product key={i} data={p} />
-          )}
-        </div>
-      </section>
+<div className="bg-black flex flex-col justify-center items-center gap-3 h-[100dvh]">
+      <h1 className="text-4xl">My Home Screen</h1>
+      <Link href='/login' className="p-1 pl-2 pr-2 rounded-2xl bg-white text-black">Login</Link>
     </div>
-  )
+  );
 }
